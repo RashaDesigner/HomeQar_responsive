@@ -1,0 +1,258 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+    color: #fff;
+}
+
+:root {
+    --main-color: #e1a050;
+    --color-mode: #000;
+    --general-color-font: #fff;
+    --secondary-color: #343434;
+}
+
+/* 
+font:
+ 16 .. 12 .. 10 .. 30
+
+color: 
+ #e1a050 .. #000 .. #fff ..  #343434
+*/
+body {
+    background-color: var(--color-mode);
+    width: 100%;
+    height: 100vh;
+    padding: 0 5%;
+}
+
+body::before,
+body::after {
+    content: '';
+    width: 200px;
+    height: 200px;
+    background-color: var(--main-color);
+    position: absolute;
+    border-radius: 50px;
+    filter: blur(150px);
+    opacity: 0.7;
+    z-index: -1;
+}
+
+body::before {
+    top: 0;
+    right: 0;
+}
+
+body::after {
+    bottom: 0;
+    left: 0;
+}
+
+header {
+
+    display: flex;
+    flex-direction: row;
+    height: 8%;
+    align-items: center;
+}
+
+header .start-header {
+    flex-basis: 50%;
+
+    display: flex;
+    gap: 20px;
+}
+header .start-header i{
+    display: none;
+}
+header .start-header .logo {
+    font-size: 16px;
+    font-weight: 600;
+   
+}
+
+header .start-header .logo span {
+    color: var(--main-color);
+}
+
+header .start-header ul li {
+    display: inline-block;
+    padding: 0 10px;
+    font-size: 12px;
+}
+
+header .start-header ul li a {
+    text-decoration: none;
+    opacity: 0.6;
+}
+
+header .start-header ul li a:hover {
+    color: var(--main-color);
+    opacity: 1;
+}
+
+header .end-header {
+    flex-basis: 50%;
+    align-items: center;
+    display: flex;
+    justify-content: end;
+}
+
+header .end-header form {
+    width: 60%;
+    margin-right: 30px;
+    display: flex;
+    align-items: center;
+}
+
+header .end-header form i {
+    font-size: 10px;
+    opacity: 0.5;
+    position: relative;
+    left: 20px;
+}
+
+header .end-header form input {
+    width: 90%;
+    background-color: var(--secondary-color);
+    border: none;
+    padding: 5px 10px 5px 30px;
+    border-radius: 20px;
+    font-size: 10px;
+    outline: none;
+    color: rgb(255, 255, 255, 0.5);
+}
+
+header .end-header a {
+    font-size: 12px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+header .end-header a:hover {
+
+    color: var(--main-color);
+}
+
+.container {
+
+    width: 100%;
+    height: 92%;
+}
+
+.container main {
+    height: 30%;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    align-items: center;
+    gap: 5px;
+}
+
+.container main h1 {
+    font-size: 30px;
+    font-weight: 400;
+}
+
+.container main p {
+    font-size: 10px;
+    opacity: 0.4;
+}
+
+.container main button {
+    background-color: var(--main-color);
+    color: var(--color-mode);
+    padding: 6px 20px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 20px;
+    border: 1px solid var(--main-color);
+    margin-top: 10px;
+    transition: 0.5s;
+    cursor: pointer;
+}
+
+.container main button:hover {
+    background-color: transparent;
+    border: 1px solid var(--main-color);
+    color: var(--main-color);
+
+}
+
+
+.container .images{
+    display: flex;
+    padding: 20px;
+    position: relative;
+    width: 100%;
+    height: 70%;
+   
+}
+.card{
+    margin: 2px;
+    position: absolute;
+    border-radius: 10px;
+     background-size: cover;
+    background-position: center;
+}
+.card-1{
+
+    width: 50%;
+    height: 80%;
+    top:50%;
+    left: 50%;
+    transform: translate(-50% , -50%);
+   
+}
+.card-2{
+    background-image: url('../image/11.jpeg');
+    width: 15%;
+    height: 60%;
+    right: 9%;
+    top: 0;
+}
+.card-3{
+    background-image: url('../image/33.jpeg');
+    width: 16%;
+    height: 30%;
+    left: 12%;
+    top: -10px;
+}
+.card-4{
+    background-image: url('../image/22.jpeg');
+    width: 12%;
+    height: 30%;
+    left: 12.5%;
+    bottom: 9%;
+}
+@media (max-width:950px){
+    .card-4{
+    bottom: 30%;
+}
+}
+@media (max-width:800px){
+    .container .images{
+    display: flex;
+    padding: 20px;
+    flex-wrap: wrap;
+    width: 100%;
+    height: 70%;
+   flex-direction: column;
+}
+.card-1{
+    width: 100%;
+    
+
+}
+.card-2 , .card-3 , .card-4{
+  display: none;
+}
+header .start-header ul li  {
+    display: none;
+}
+header .start-header i{
+    display: block;
+}
+}
